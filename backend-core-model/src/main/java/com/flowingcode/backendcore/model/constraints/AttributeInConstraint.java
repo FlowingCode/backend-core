@@ -28,6 +28,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 /**
+ * Constraint that checks if the specified attribute's value is contained within a given collection.
+ *
+ * @author jgodoy
  * @deprecated Part of the legacy {@link com.flowingcode.backendcore.model.QuerySpec}-based
  *             filter API. New code should use
  *             {@link com.flowingcode.backendcore.model.filter.BaseFilter}.

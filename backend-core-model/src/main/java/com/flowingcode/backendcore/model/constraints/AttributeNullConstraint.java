@@ -7,6 +7,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 /**
+ * Constraint indicating that the specified attribute's value must be null.
+ *
+ * @author jgodoy
  * @deprecated Part of the legacy {@link com.flowingcode.backendcore.model.QuerySpec}-based
  *             filter API. New code should use
  *             {@link com.flowingcode.backendcore.model.filter.BaseFilter}.
