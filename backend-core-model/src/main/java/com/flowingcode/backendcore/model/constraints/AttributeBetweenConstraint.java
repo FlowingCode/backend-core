@@ -27,6 +27,9 @@ import lombok.NonNull;
 import lombok.experimental.FieldDefaults;
 
 /**
+ * Constraint that checks if an attribute's value falls between two inclusive bounds.
+ *
+ * @author jgodoy
  * @deprecated Part of the legacy {@link com.flowingcode.backendcore.model.QuerySpec}-based
  *             filter API. New code should use
  *             {@link com.flowingcode.backendcore.model.filter.BaseFilter}.

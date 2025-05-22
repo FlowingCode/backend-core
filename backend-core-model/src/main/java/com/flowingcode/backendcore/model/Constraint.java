@@ -23,6 +23,9 @@ import com.flowingcode.backendcore.model.constraints.DisjunctionConstraint;
 import com.flowingcode.backendcore.model.constraints.NegatedConstraint;
 
 /**
+ * General constraint interface representing a filtering criterion for queries.
+ *
+ * @author jgodoy
  * @deprecated Part of the legacy {@link QuerySpec}-based filter API. New code
  *             should use {@link com.flowingcode.backendcore.model.filter.BaseFilter}.
  */

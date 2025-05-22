@@ -26,6 +26,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 
 /**
+ * Constraint for SQL LIKE pattern matching on an attribute.
+ *
+ * @author jgodoy
  * @deprecated Part of the legacy {@link com.flowingcode.backendcore.model.QuerySpec}-based
  *             filter API. New code should use
  *             {@link com.flowingcode.backendcore.model.filter.BaseFilter}.
