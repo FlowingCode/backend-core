@@ -30,11 +30,13 @@ import java.lang.annotation.Target;
  * <p>The default policy for any field carrying {@link Attribute} is
  * {@link Policy#SKIP}: a null field contributes no predicate. Use this
  * annotation with {@link Policy#IS_NULL} to instead emit a
- * {@code attribute IS NULL} predicate.
+ * {@code attribute IS NULL} predicate. Associations along a nested path are
+ * then left-joined, so {@code @Attribute("city.name")} matches both a city with
+ * a {@code null} name and a {@code null} city.
  *
  * <p>{@code @WhenNull} requires {@link Attribute} on the same field and is not
- * allowed alongside {@link From} or {@link To}, since range bounds have no
- * sensible {@code IS_NULL} semantics.
+ * allowed alongside {@link From}, {@link To}, {@link Like} or {@link In}, since
+ * none of those have sensible {@code IS_NULL} semantics.
  *
  * @see Attribute
  */
