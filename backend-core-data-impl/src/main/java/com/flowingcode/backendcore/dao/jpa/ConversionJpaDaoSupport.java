@@ -43,7 +43,13 @@ import com.flowingcode.backendcore.model.QuerySpec;
 import com.flowingcode.backendcore.model.filter.BaseFilter;
 
 /**
- * DAO support interface that converts between source domain type S and persistent entity type T and provides generic CRUD operations.
+ * DAO support interface that converts between source domain type S and persistent entity type T
+ * and provides generic CRUD operations.
+ *
+ * <p>The {@link BaseFilter} overloads of {@code filter}, {@code filterWithSingleResult} and
+ * {@code count} build a JPA Criteria query from the filter annotations. Override
+ * {@link #customizePredicates customizePredicates} or {@link #customizeCriteria customizeCriteria}
+ * to add conditions that the annotations cannot express.
  *
  * @param <S> the source domain type
  * @param <T> the persistent entity type

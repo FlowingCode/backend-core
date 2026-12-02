@@ -28,6 +28,9 @@ import com.flowingcode.backendcore.model.filter.BaseFilter;
 /**
  * Data access interface for querying entities of type T identified by keys of type K.
  *
+ * <p>Filtered queries take a {@link BaseFilter} subclass. The {@link QuerySpec} overloads are
+ * deprecated.
+ *
  * @param <T> the entity type
  * @param <K> the identifier type
  * @author mlopez
