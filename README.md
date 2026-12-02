@@ -14,7 +14,7 @@ Backend Core provides a set of modular libraries to help you implement clean arc
 ## Features
 
 - Generic CRUD interfaces and base implementations
-- Strongly-typed filtering and query support
+- Declarative, annotation-driven query filters (`BaseFilter`) that build JPA Criteria queries
 - Reusable service layering and transactional support
 - Spring Boot integration for easy wiring
 - Fully documented design and examples
@@ -40,21 +40,21 @@ mvn clean install
 
 | Module                             | Description                                                          |
 |------------------------------------|----------------------------------------------------------------------|
-| `backend-core-model`               | Domain interfaces, DTOs, exceptions and validation                   |
+| `backend-core-model`               | Domain interfaces, DTOs, filters, exceptions and validation          |
 | `backend-core-data`                | DAO contracts (CRUD, Query, etc.)                                    |
 | `backend-core-data-impl`           | JPA implementations for DAO contracts                                |
 | `backend-core-business`            | Service contracts (business logic interfaces)                        |
 | `backend-core-business-impl`       | Default implementations for business/service contracts               |
 | `backend-core-business-spring-impl`| Spring Boot auto-configuration for services and repositories          |
 
-Add the desired module(s) to your project's dependencies:
+Release versions are available from Maven Central. Add the desired module(s) to your project's dependencies:
 
 ```xml
 <!-- Replace <artifactId> with the module(s) you need -->
 <dependency>
   <groupId>com.flowingcode.backend-core</groupId>
   <artifactId>backend-core-data</artifactId>
-  <version>1.1.0-SNAPSHOT</version>
+  <version>X.Y.Z</version>
 </dependency>
 ```
 
@@ -70,13 +70,64 @@ Snapshots are available at:
 </repository>
 ```
 
-For release versions, see Maven Central (coming soon).
+### Filtering with `BaseFilter`
+
+To query entities, extend `BaseFilter` and annotate its fields. Each annotated field maps to an
+entity attribute. A field set to `null` (or an empty or blank `String`) adds no condition.
+
+```java
+@Getter
+@Setter
+@Accessors(chain = true)
+@SuperBuilder(toBuilder = true)
+@NoArgsConstructor
+public class PersonFilter extends BaseFilter {
+
+  @Attribute("lastName") @Like(ignoreCase = true)
+  private String lastName;           // lower(lastName) LIKE '%value%'
+
+  @Attribute("birthDate") @From
+  private LocalDate bornFrom;        // birthDate >= value
+
+  @Attribute("birthDate") @To
+  private LocalDate bornTo;          // birthDate <= value
+
+  @Attribute("address.city.name")
+  private String city;               // joins address and city, then name = value
+
+  @Attribute("status") @In
+  private Set<Status> statuses;      // status IN (values)
+}
+```
+
+Pass the filter to any DAO built on `JpaDaoSupport` or `ConversionJpaDaoSupport`:
+
+```java
+PersonFilter filter = PersonFilter.builder()
+    .lastName("doe")
+    .bornFrom(LocalDate.of(1990, 1, 1))
+    .addOrder("lastName", BaseFilter.Order.ASC)
+    .maxResult(50)
+    .build();
+
+List<Person> people = personDao.filter(filter);
+long total = personDao.count(filter);
+```
+
+The available annotations are `@Attribute`, `@From`, `@To`, `@Like`, `@In`, `@Or` and
+`@WhenNull`. For conditions that annotations cannot express, override the
+`customizePredicates` or `customizeCriteria` hook in your DAO. See the
+[BaseFilter specification](specs/base-filter.md) for the full rules.
+
+The `QuerySpec` and `Constraint` API is deprecated in favor of `BaseFilter`. It still works, so
+you can migrate at your own pace.
 
 ## Documentation
 
 Design documentation is available in the source Markdown docs:
 
 - [Design documentation](src/site/markdown/index.md)
+- [BaseFilter specification](specs/base-filter.md)
 
 ## Release Notes
 
