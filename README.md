@@ -114,6 +114,18 @@ List<Person> people = personDao.filter(filter);
 long total = personDao.count(filter);
 ```
 
+Services built on `QueryServiceMixin`, `ConversionQueryServiceMixin` or `CrudServiceMixin`
+expose the same `filter`, `filterWithSingleResult` and `count` overloads and delegate them to
+the DAO:
+
+```java
+List<Person> people = personService.filter(filter);
+long total = personService.count(filter);
+```
+
+`JpaCrudService` (Spring Data) does not support `BaseFilter` yet; its `BaseFilter` overloads
+throw `UnsupportedOperationException`.
+
 The available annotations are `@Attribute`, `@From`, `@To`, `@Like`, `@In`, `@Or` and
 `@WhenNull`. For conditions that annotations cannot express, override the
 `customizePredicates` or `customizeCriteria` hook in your DAO. See the

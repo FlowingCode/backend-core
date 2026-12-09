@@ -28,6 +28,7 @@ import jakarta.transaction.Transactional.TxType;
 
 import com.flowingcode.backendcore.dao.QueryDao;
 import com.flowingcode.backendcore.model.QuerySpec;
+import com.flowingcode.backendcore.model.filter.BaseFilter;
 import com.flowingcode.backendcore.service.QueryService;
 
 /**
@@ -71,6 +72,24 @@ public interface ConversionQueryServiceMixin<B, P, K> extends QueryService<B, K>
 	@Transactional(value = TxType.REQUIRED, rollbackOn = Exception.class)
 	@Override
 	default long count(QuerySpec filter) {
+		return getQueryDao().count(filter);
+	}
+
+	@Transactional(value = TxType.REQUIRED, rollbackOn = Exception.class)
+	@Override
+	default List<B> filter(BaseFilter filter) {
+		return getQueryDao().filter(filter).stream().map(this::convertToBusiness).collect(Collectors.toList());
+	}
+
+	@Transactional(value = TxType.REQUIRED, rollbackOn = Exception.class)
+	@Override
+	default Optional<B> filterWithSingleResult(BaseFilter filter) {
+		return getQueryDao().filterWithSingleResult(filter).map(this::convertToBusiness);
+	}
+
+	@Transactional(value = TxType.REQUIRED, rollbackOn = Exception.class)
+	@Override
+	default long count(BaseFilter filter) {
 		return getQueryDao().count(filter);
 	}
 

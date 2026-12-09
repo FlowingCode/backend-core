@@ -214,6 +214,14 @@ The existing `QuerySpec` overloads stay but are annotated `@Deprecated(forRemova
 
 `ConversionJpaDaoSupport` provides default implementations that delegate to a `BaseFilterJpaProcessor` (see §4) and convert results via the existing `convertFrom`. `JpaDaoSupport` inherits transparently.
 
+### 3.4 Service surface changes (in `backend-core-business` and `backend-core-business-impl`)
+
+`QueryService` gets the same three `BaseFilter` overloads. The new methods are `default` methods that throw `UnsupportedOperationException`, so existing `QueryService` implementors keep compiling.
+
+`ConversionQueryServiceMixin` overrides them by delegating to `getQueryDao()` and converting results via `convertToBusiness`, inside the same `@Transactional(REQUIRED)` boundary as the other query methods. `QueryServiceMixin`, `ConversionCrudServiceMixin` and `CrudServiceMixin` inherit them.
+
+`JpaCrudService` (Spring Data, `backend-core-business-spring-impl`) works on `JpaSpecificationExecutor` and has no `EntityManager`, so it cannot reuse `BaseFilterJpaProcessor`. It keeps the throwing defaults for now.
+
 ## 4. Criteria-building pipeline
 
 A new package-private (or `protected`-accessible) class lives alongside the existing `FilterProcesor`:
