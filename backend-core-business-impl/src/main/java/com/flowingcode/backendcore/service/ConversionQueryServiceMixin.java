@@ -57,18 +57,30 @@ public interface ConversionQueryServiceMixin<B, P, K> extends QueryService<B, K>
 		return getQueryDao().findAll().stream().map(this::convertToBusiness).collect(Collectors.toList());
 	}
 
+	/**
+	 * @deprecated Use {@link #filter(BaseFilter)} with a {@link BaseFilter} subclass.
+	 */
+	@Deprecated(since = "1.2.0", forRemoval = false)
 	@Transactional(value = TxType.REQUIRED, rollbackOn = Exception.class)
 	@Override
 	default List<B> filter(QuerySpec filter) {
 		return getQueryDao().filter(filter).stream().map(this::convertToBusiness).collect(Collectors.toList());
 	}
 
+	/**
+	 * @deprecated Use {@link #filterWithSingleResult(BaseFilter)} with a {@link BaseFilter} subclass.
+	 */
+	@Deprecated(since = "1.2.0", forRemoval = false)
 	@Transactional(value = TxType.REQUIRED, rollbackOn = Exception.class)
 	@Override
 	default Optional<B> filterWithSingleResult(QuerySpec filter) {
 		return getQueryDao().filterWithSingleResult(filter).map(this::convertToBusiness);
 	}
 
+	/**
+	 * @deprecated Use {@link #count(BaseFilter)} with a {@link BaseFilter} subclass.
+	 */
+	@Deprecated(since = "1.2.0", forRemoval = false)
 	@Transactional(value = TxType.REQUIRED, rollbackOn = Exception.class)
 	@Override
 	default long count(QuerySpec filter) {

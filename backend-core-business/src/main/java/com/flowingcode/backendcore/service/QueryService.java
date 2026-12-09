@@ -28,6 +28,9 @@ import com.flowingcode.backendcore.model.filter.BaseFilter;
 /**
  * Specifies the contract of a generic service that handles querying operations on entities.
  *
+ * <p>Filtered queries take a {@link BaseFilter} subclass. The {@link QuerySpec} overloads are
+ * deprecated.
+ *
  * @param <T> the type of the entity to be queried
  * @param <K> the type of the entity's identifying key
  *
@@ -55,7 +58,9 @@ public interface QueryService<T, K> {
    *
    * @param filter the query specification used for filtering
    * @return a {@code List} containing all entities matching the query specification
+   * @deprecated Use {@link #filter(BaseFilter)} with a {@link BaseFilter} subclass.
    */
+  @Deprecated(since = "1.2.0", forRemoval = false)
   List<T> filter(QuerySpec filter);
 
   /**
@@ -63,7 +68,9 @@ public interface QueryService<T, K> {
    *
    * @param filter the query specification used for filtering
    * @return the number of entities that match the query specification
+   * @deprecated Use {@link #count(BaseFilter)} with a {@link BaseFilter} subclass.
    */
+  @Deprecated(since = "1.2.0", forRemoval = false)
   long count(QuerySpec filter);
 
   /**
@@ -73,7 +80,10 @@ public interface QueryService<T, K> {
    * @param filter the query specification used for filtering
    * @return an {@code Optional} instance containing a single entity matching the query
    *         specification if it exists; otherwise empty
+   * @deprecated Use {@link #filterWithSingleResult(BaseFilter)} with a {@link BaseFilter}
+   *             subclass.
    */
+  @Deprecated(since = "1.2.0", forRemoval = false)
   Optional<T> filterWithSingleResult(QuerySpec filter);
 
   /**
