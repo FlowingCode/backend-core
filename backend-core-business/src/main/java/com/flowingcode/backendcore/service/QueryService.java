@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.flowingcode.backendcore.model.QuerySpec;
+import com.flowingcode.backendcore.model.filter.BaseFilter;
 
 /**
  * Specifies the contract of a generic service that handles querying operations on entities.
@@ -74,5 +75,63 @@ public interface QueryService<T, K> {
    *         specification if it exists; otherwise empty
    */
   Optional<T> filterWithSingleResult(QuerySpec filter);
+
+  /**
+   * Apply filtering to entities in the system based on a {@code BaseFilter}. Annotations on the
+   * filter fields drive the generated query.
+   *
+   * <p>The default implementation throws {@code UnsupportedOperationException} so that existing
+   * {@code QueryService} implementors keep compiling when upgrading. Services built on
+   * {@code QueryServiceMixin} / {@code ConversionQueryServiceMixin} override it by delegating to
+   * the underlying {@code QueryDao}; standalone implementors should override it too.
+   *
+   * @param filter the filter used for querying
+   * @return a {@code List} containing all entities matching the filter
+   * @throws UnsupportedOperationException if the implementation does not support
+   *         {@code BaseFilter}-based queries
+   */
+  default List<T> filter(BaseFilter filter) {
+    throw new UnsupportedOperationException(
+        "filter(BaseFilter) is not implemented by this QueryService");
+  }
+
+  /**
+   * Count the number of entities that match a {@code BaseFilter}.
+   *
+   * <p>The default implementation throws {@code UnsupportedOperationException} so that existing
+   * {@code QueryService} implementors keep compiling when upgrading. Services built on
+   * {@code QueryServiceMixin} / {@code ConversionQueryServiceMixin} override it by delegating to
+   * the underlying {@code QueryDao}; standalone implementors should override it too.
+   *
+   * @param filter the filter used for querying
+   * @return the number of entities that match the filter
+   * @throws UnsupportedOperationException if the implementation does not support
+   *         {@code BaseFilter}-based queries
+   */
+  default long count(BaseFilter filter) {
+    throw new UnsupportedOperationException(
+        "count(BaseFilter) is not implemented by this QueryService");
+  }
+
+  /**
+   * Apply filtering to entities in the system based on a {@code BaseFilter} and retrieve a single
+   * result.
+   *
+   * <p>The default implementation throws {@code UnsupportedOperationException} so that existing
+   * {@code QueryService} implementors keep compiling when upgrading. Services built on
+   * {@code QueryServiceMixin} / {@code ConversionQueryServiceMixin} override it by delegating to
+   * the underlying {@code QueryDao}; standalone implementors should override it too.
+   *
+   * @param filter the filter used for querying
+   * @return an {@code Optional} instance containing a single entity matching the filter if it
+   *         exists; otherwise empty
+   * @throws IllegalStateException if more than one entity matches
+   * @throws UnsupportedOperationException if the implementation does not support
+   *         {@code BaseFilter}-based queries
+   */
+  default Optional<T> filterWithSingleResult(BaseFilter filter) {
+    throw new UnsupportedOperationException(
+        "filterWithSingleResult(BaseFilter) is not implemented by this QueryService");
+  }
 
 }
