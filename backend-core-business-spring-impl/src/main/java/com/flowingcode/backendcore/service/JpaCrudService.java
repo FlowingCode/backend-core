@@ -96,6 +96,7 @@ public abstract class JpaCrudService<T, K> implements CrudService<T, K> {
 		return Streamable.of(getCrudRepository().findAll()).toList();
 	}
 
+	@Deprecated(since = "1.2.0", forRemoval = false)
 	@Override
 	public List<T> filter(QuerySpec filter) {
 		if (filter.getFirstResult()==null  && filter.getMaxResult()==null) {
@@ -107,11 +108,13 @@ public abstract class JpaCrudService<T, K> implements CrudService<T, K> {
 		}
 	}
 	
+    @Deprecated(since = "1.2.0", forRemoval = false)
     @Override
     public Optional<T> filterWithSingleResult(QuerySpec filter) {
       return getExecutor().findOne(buildSpecification(filter));
     }
 
+	@Deprecated(since = "1.2.0", forRemoval = false)
 	@Override
 	public long count(QuerySpec filter) {
 		return getExecutor().count(buildSpecification(filter));

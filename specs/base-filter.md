@@ -216,7 +216,7 @@ The existing `QuerySpec` overloads stay but are annotated `@Deprecated(forRemova
 
 ### 3.4 Service surface changes (in `backend-core-business` and `backend-core-business-impl`)
 
-`QueryService` gets the same three `BaseFilter` overloads. The new methods are `default` methods that throw `UnsupportedOperationException`, so existing `QueryService` implementors keep compiling.
+`QueryService` gets the same three `BaseFilter` overloads, and its `QuerySpec` overloads are deprecated the same way as the DAO ones. The new methods are `default` methods that throw `UnsupportedOperationException`, so existing `QueryService` implementors keep compiling.
 
 `ConversionQueryServiceMixin` overrides them by delegating to `getQueryDao()` and converting results via `convertToBusiness`, inside the same `@Transactional(REQUIRED)` boundary as the other query methods. `QueryServiceMixin`, `ConversionCrudServiceMixin` and `CrudServiceMixin` inherit them.
 
